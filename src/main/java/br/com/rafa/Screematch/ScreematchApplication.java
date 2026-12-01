@@ -2,11 +2,15 @@ package br.com.rafa.Screematch;
 
 import br.com.rafa.Screematch.model.DadosEpisodio;
 import br.com.rafa.Screematch.model.DadosSerie;
+import br.com.rafa.Screematch.model.DadosTemporada;
 import br.com.rafa.Screematch.service.ConsumoAPI;
 import br.com.rafa.Screematch.service.ConverterDados;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @SpringBootApplication
 public class ScreematchApplication implements CommandLineRunner {
@@ -35,6 +39,17 @@ public class ScreematchApplication implements CommandLineRunner {
 		DadosEpisodio dadosEpisodio = conversor.obterDados(json,DadosEpisodio.class);
 
 		System.out.println(dadosEpisodio);
+
+		List<DadosTemporada> temporadas = new ArrayList<>();
+
+		for (int i = 1; i <= dadosSerie.totaTemporadas(); i++) {
+
+			json = consumoApi.ObterDados("https://www.omdbapi.com/?t=arrested+development&season=%d&apikey=d75c6785".formatted(i));
+			DadosTemporada dadosTemporada = conversor.obterDados(json, DadosTemporada.class);
+			temporadas.add(dadosTemporada);
+		}
+
+		temporadas.forEach(System.out::println);
 
 
 	}
