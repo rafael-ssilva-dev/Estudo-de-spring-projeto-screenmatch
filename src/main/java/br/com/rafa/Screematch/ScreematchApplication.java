@@ -1,5 +1,6 @@
 package br.com.rafa.Screematch;
 
+import br.com.rafa.Screematch.model.DadosEpisodio;
 import br.com.rafa.Screematch.model.DadosSerie;
 import br.com.rafa.Screematch.service.ConsumoAPI;
 import br.com.rafa.Screematch.service.ConverterDados;
@@ -25,9 +26,15 @@ public class ScreematchApplication implements CommandLineRunner {
 
 		ConverterDados conversor = new ConverterDados();
 
-		DadosSerie dados = conversor.obterDados(json, DadosSerie.class);
+		DadosSerie dadosSerie = conversor.obterDados(json, DadosSerie.class);
 
-		System.out.println(dados);
+		System.out.println(dadosSerie);
+
+		json = consumoApi.ObterDados("https://www.omdbapi.com/?t=arrested+development&season=2&episode=1&apikey=d75c6785");
+
+		DadosEpisodio dadosEpisodio = conversor.obterDados(json,DadosEpisodio.class);
+
+		System.out.println(dadosEpisodio);
 
 
 	}
